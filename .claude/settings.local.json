@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-vscode__getDiagnostics",
+      "PowerShell(git push --dry-run)",
+      "PowerShell(git ls-remote origin)",
+      "PowerShell(git push --dry-run -u origin main)",
+      "PowerShell(git config user.name)",
+      "PowerShell(git config credential.helper)",
+      "PowerShell(gh auth status)",
+      "PowerShell(git push -u origin main)",
+      "PowerShell(cmdkey /list | Select-String -Pattern \"git\" -Context 0,2; try { \\(Invoke-WebRequest -UseBasicParsing https://api.github.com/repos/annycarollyne-ui/Cafeteriaa-main\\).StatusCode } catch { \"repo: \" + $_.Exception.Response.StatusCode }; try { \\(Invoke-WebRequest -UseBasicParsing https://api.github.com/users/annycarollyne-ui\\).StatusCode } catch { \"user: \" + $_.Exception.Response.StatusCode })",
+      "PowerShell(git remote set-url origin https://github.com/ending-gk/Cafeteria.git)",
+      "PowerShell(git fetch origin)",
+      "PowerShell(git branch backup-github-main origin/main)",
+      "PowerShell(git push --force -u origin main)"
+    ]
+  }
+}
