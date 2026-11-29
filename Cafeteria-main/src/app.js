@@ -1,4 +1,6 @@
 const express = require('express');
+const buscarclienteroutes = require('./routes/buscar_cliente.js');
+const loginroutes = require('./routes/login.js');
 const db = require('./config/database.js');
 const cors= require('cors');
 const app = express();
@@ -8,7 +10,11 @@ const cadastroroutes = require('./routes/guardar_cadastro.js')
 
 app.use(express.json());
 
+app.use(buscarclienteroutes);
+
 app.use(cadastroroutes);
+
+app.use(loginroutes);
 
 app.get('/produtos', (req, res) => {
     db.all('SELECT * FROM produtos', (erro, resultados) => {

@@ -2,13 +2,13 @@ let nomeu = document.getElementById('nome-u');
 let emailu = document.getElementById('e-mail-u');
 let telefoneu = document.getElementById('telefone-u');
 let listaU = JSON.parse(localStorage.getItem('usuarios')) || [];
-let nomeLog = localStorage.getItem('usuarioLogado');
+let nomeLog = localStorage.getItem('clienteId');
 const botaon = document.getElementById('bn');
 const botaoe = document.getElementById('be');
 const botaot = document.getElementById('bt');
 const botaos = document.getElementById('bs')
-function poslogin() {
-     nomeLog = localStorage.getItem('usuarioLogado');
+async function poslogin() {
+     nomeLog = localStorage.getItem('clienteId');
     if (nomeLog == null) {
         if (botaos) botaos.style.display = 'none';
         if (botaon) botaon.style.display = 'none';
@@ -21,91 +21,78 @@ function poslogin() {
         if (botaoe) botaoe.style.display = 'block';
         if (botaot) botaot.style.display = 'block';
     }
-    if (nomeu && emailu && telefoneu && listaU.length > 0){
-    for (let i = 0; i < listaU.length; i++) {
-        if (nomeLog == listaU[i].nome) {
-            nomeu.textContent = listaU[i].nome;
-            emailu.textContent = listaU[i].email;
-            telefoneu.textContent = listaU[i].telefone;
-            break;
-        }   
+    if (nomeLog != null) {
+    try {
+        const resposta = await fetch(`http://localhost:3000/clientes/${nomeLog}`);
+
+        const cliente = await resposta.json();
+
+        if (resposta.ok) {
+            nomeu.textContent = cliente.nome;
+            emailu.textContent = cliente.email;
+            telefoneu.textContent = cliente.telefone;
+        }
+
+    } catch (erro) {
+        console.error('Erro ao buscar os dados do cliente:', erro);
     }
 }
-    if (localStorage.getItem('usuarioLogado') != null) {
+    
+    if (localStorage.getItem('clienteId') != null) {
         let sumir = document.getElementById('login-s');
         if (sumir) sumir.style.display = 'none';
     }
 
 }
 poslogin()
-function mudarnome() {
+async function mudarnome() {
     let nn = prompt('escreva seu novo nome aqui');
     if(nn === null){
         return;
     }
-    for (let i = 0; i < listaU.length; i++) {
-        if (nn == listaU[i].nome) {
-            mostrarPopup('nome já existente', 'info');
-            return;
-        }
-        if (nn == nomeLog) {
-            mostrarPopup('nome digitado novamente', 'info');
-            return;
-        }
+    nn = nn.trim();
+
+if (nn === '') {
+    mostrarPopup('Digite um nome válido.', 'info');
+    return;
+}
+
+const id = localStorage.getItem('clienteId');
+
+if (id === null) {
+    mostrarPopup('Faça login novamente.', 'erro');
+    return;
+}
+
+try {
+    const resposta = await fetch(`http://localhost:3000/clientes/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            nome: nn
+        })
+    });
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+        mostrarPopup(dados.mensagem, 'erro');
+        return;
     }
+
     nomeu.textContent = nn;
-    localStorage.setItem('usuarioLogado', (nn));
-    for (let i = 0; i < listaU.length; i++) {
-        if (nomeLog == listaU[i].nome) {
-            listaU[i].nome = nn;
-            localStorage.setItem('usuarios', JSON.stringify(listaU))
-            break;
-        }
-        else {
+    mostrarPopup('Nome atualizado com sucesso!', 'sucesso');
 
-        }
-    }
-    nomeLog = nn;
-
-
+} catch (erro) {
+    console.error(erro);
+    mostrarPopup('Erro ao atualizar o nome.', 'erro');
 }
-function mudaremail() {
-    let en = prompt('digite seu novo email aqui');
-    if(en === null){
-        return;
-    }
-    emailu.textContent = en;
-    for (let i = 0; i < listaU.length; i++) {
-        if (nomeLog == listaU[i].nome) {
-            listaU[i].email = en;
-            localStorage.setItem('usuarios', JSON.stringify(listaU))
-            break;
-        }
-    }
-}
-function mudartelefone() {
-    let tn = prompt('digite seu novo telefone aqui');
-    if(tn === null){
-        return;
-    }
-    if(/^[0-9]+$/.test(tn)){
-        telefoneu.textContent = tn;
-    for (let i = 0; i < listaU.length; i++) {
-        if (nomeLog == listaU[i].nome) {
-            listaU[i].telefone = tn;
-            localStorage.setItem('usuarios', JSON.stringify(listaU))
-            break;
-
-        }
-    }
-    }
-    else{
-        mostrarPopup('só é possivel numeros no seu telefone por favor digite no formato (XX)XXXXX-XXXX', 'info');
-    }
 
 }
 function sair() {
-    localStorage.removeItem('usuarioLogado');
+    localStorage.removeItem('clienteId');
     window.location.href = '../../index.html';
 }
 
@@ -120,30 +107,43 @@ function fechar() {
 }
 let nome = document.getElementById('nome');
 let senha = document.getElementById('senha');
-function login() {
-    let usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
-    let encontrado = false;
-    let valorU = ""
-    for (let usuario of usuarios) {
-        if (usuario.nome == nome.value && usuario.senha == senha.value) {
-            encontrado = true;
-            valorU = usuario.nome;
-            break;
-        }
-    }
+async function login() {
+    console.log('A função login foi chamada!');
+    try {
+        const resposta = await fetch('http://localhost:3000/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                nome: nome.value,
+                senha: senha.value
+            })
+        });
 
-    if (encontrado) {
-        localStorage.setItem('usuarioLogado', valorU)
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            mostrarPopup(dados.mensagem, 'erro');
+            return;
+        }
+
+        localStorage.setItem('clienteId', dados.cliente.id);
+
         mostrarPopup('Login concluído com sucesso!', 'sucesso');
+
         fechar();
         poslogin();
-    } else {
-        mostrarPopup('Usuário não encontrado...', 'erro');
+
+    } catch (erro) {
+        console.error(erro);
+        mostrarPopup('Erro ao conectar com o servidor.', 'erro');
     }
-
 }
-
-if (localStorage.getItem('usuarioLogado') != null) {
+if (localStorage.getItem('clienteId') != null) {
     let sumir = document.getElementById('login-s');
     if (sumir) sumir.style.display = 'none';
+} else {
+    let sumir = document.getElementById('login-s');
+    if (sumir) sumir.style.display = 'block';
 }
