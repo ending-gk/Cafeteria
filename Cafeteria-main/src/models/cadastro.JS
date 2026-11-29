@@ -38,14 +38,22 @@ async function validacao(event) {
     body:JSON.stringify(usuario_novo)
 
 });
-if(!resposta.ok){
-    mostrarPopup('erro ao realizar o cadastro!', 'erro');
+if (!resposta.ok) {
+    const dados = await resposta.json();
+
+    alert('CHEGUEI AQUI!');
+    mostrarPopup(dados.mensagem, 'erro');
+
     return;
 }
-else{
-    mostrarPopup('Cadastro concluido com sucesso', 'sucesso');
-    localStorage.setItem('usuarioLogado', usuario_novo.nome);
-    window.location.href = '../../index.html';
+else {
+    const dados = await resposta.json();
+
+    localStorage.setItem('clienteId', dados.id);
+
+    mostrarPopup('Cadastro concluído com sucesso!', 'sucesso', () => {
+        window.location.href = '../../index.html';
+    });
 }
 
     

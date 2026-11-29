@@ -82,8 +82,12 @@ try {
         return;
     }
 
-    nomeu.textContent = nn;
-    mostrarPopup('Nome atualizado com sucesso!', 'sucesso');
+   nomeu.textContent = nn;
+
+
+mostrarPopup('Nome atualizado com sucesso!', 'sucesso');
+
+
 
 } catch (erro) {
     console.error(erro);
@@ -92,6 +96,8 @@ try {
 
 }
 function sair() {
+    console.log("A FUNÇÃO SAIR FOI EXECUTADA!");
+
     localStorage.removeItem('clienteId');
     window.location.href = '../../index.html';
 }
@@ -147,3 +153,7 @@ if (localStorage.getItem('clienteId') != null) {
     let sumir = document.getElementById('login-s');
     if (sumir) sumir.style.display = 'block';
 }
+
+window.addEventListener('beforeunload', function() {
+    console.log("A página está sendo descarregada!");
+});

@@ -1,13 +1,14 @@
-function mostrarPopup(mensagem, tipo = "info") {
 
-    // Remove um pop-up anterior, caso exista
+function mostrarPopup(mensagem, tipo = "info", aoFechar = null) {
+    
+    console.log("Pop-up chamado:", mensagem);
+
     let popupAntigo = document.querySelector(".popup-fundo");
 
     if (popupAntigo) {
         popupAntigo.remove();
     }
 
-    // Títulos dos pop-ups
     let titulos = {
         sucesso: "Sucesso!",
         erro: "Ops! Algo deu errado.",
@@ -15,7 +16,6 @@ function mostrarPopup(mensagem, tipo = "info") {
         info: "Informação"
     };
 
-    // Ícones dos pop-ups
     let icones = {
         sucesso: "bi-check-circle-fill",
         erro: "bi-x-circle-fill",
@@ -26,11 +26,9 @@ function mostrarPopup(mensagem, tipo = "info") {
     let titulo = titulos[tipo] || titulos.info;
     let icone = icones[tipo] || icones.info;
 
-    // Cria o fundo do pop-up
     let fundo = document.createElement("div");
     fundo.classList.add("popup-fundo");
 
-    // Cria a caixa do pop-up
     let caixa = document.createElement("div");
     caixa.classList.add("popup-caixa", "popup-" + tipo);
 
@@ -48,15 +46,15 @@ function mostrarPopup(mensagem, tipo = "info") {
 
     caixa.querySelector(".popup-mensagem").textContent = mensagem;
 
-    // Coloca a caixa dentro do fundo
     fundo.appendChild(caixa);
-
-    // Adiciona o pop-up na página
     document.body.appendChild(fundo);
 
-    // Função para fechar o pop-up
     function fecharPopup() {
         fundo.remove();
+
+        if (aoFechar) {
+            aoFechar();
+        }
     }
 
     caixa.querySelector(".popup-botao").addEventListener("click", fecharPopup);

@@ -130,10 +130,16 @@ fetch(caminho)
             claro.style.display = "block"
             escuro.style.display = "none"
         }
-        if (localStorage.getItem('usuarioLogado') != null) {
-            let sumir = document.getElementById('login-s');
-            if (sumir) sumir.style.display = 'none';
-        }
+        
+if (localStorage.getItem('clienteId') != null) {
+    let sumir = document.getElementById('login-s');
+    if (sumir) sumir.style.display = 'none';
+}
+else {
+    let sumir = document.getElementById('login-s');
+    if (sumir) sumir.style.display = 'block';
+}
+
 
 
     });

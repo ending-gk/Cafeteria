@@ -49,8 +49,9 @@ const cupons = [
         cupon_nome: 'gratiscoffe'
     }
 ]
-ul = localStorage.getItem('usuarioLogado');
-cupomAplicado=false
+ul = localStorage.getItem('clienteId');
+let cuponsUsados = [];
+let valorDescontoCupons = 0;
 function add(nome) {
     let carrinho = localStorage.getItem('carrinho_v')
     if (ul == null) {
@@ -96,56 +97,108 @@ function somar() {
     document.getElementById('resumo-entrega').textContent = "R$ 5,00";
     addi()
 }
-function aplicarCupom() {
-    if(cupomAplicado==true){
-        mostrarPopup('esse cupom já foi usado anteriormente', 'info');
+
+async function aplicarCupom() {
+    if (localStorage.getItem('clienteId') == null) {
+        mostrarPopup('Faça o login ou crie uma conta para utilizar cupons!', 'info');
+        return;
     }
-    else{
-        let carrinho = JSON.parse(localStorage.getItem('carrinho_v')) || []
-        codigo = document.getElementById('input-cupom').value.trim().toUpperCase()
-        let achouCupom = false
 
-        for (let i = 0; i < cupons.length; i++) {
-            if (codigo == cupons[i].cupon_codigo) {
-                achouCupom = true
+    let carrinho = JSON.parse(localStorage.getItem('carrinho_v')) || [];
+    let codigo = document.getElementById('input-cupom').value.trim().toUpperCase();
+    let achouCupom = false;
 
-                if(cupons[i].cupon_nome=='festa_em_mminas'){
-                    for (let c = 0; c < carrinho.length; c++) {
-                        if (carrinho[c].card_titulo == 'Pão de Queijo Mineiro') {
-                            const desconto = (total - 5) / 10;
-                            total = total - desconto;
-                            descontoa = document.getElementById('resumo-desconto');
-                            descontoa.textContent = "- R$ " + desconto.toFixed(2);
-                            totala = document.getElementById('resumo-total');
-                            totala.textContent = "R$ " + total.toFixed(2);
-                            cupomAplicado=true
-                            break;
-                        }
+    for (let i = 0; i < cupons.length; i++) {
+        if (codigo == cupons[i].cupon_codigo) {
+            achouCupom = true;
+
+            let nomeCupom = cupons[i].cupon_nome;
+
+            const clienteId = localStorage.getItem('clienteId');
+
+const resposta = await fetch(`http://localhost:3000/cupons/${clienteId}`);
+
+const dados = await resposta.json();
+
+if (!resposta.ok) {
+    mostrarPopup('Não foi possível verificar seus cupons!', 'erro');
+    return;
+}
+
+if (dados.cupons.includes(nomeCupom)) {
+    mostrarPopup('Você já utilizou esse cupom anteriormente!', 'info');
+    return;
+}
+
+            if (cuponsUsados.includes(nomeCupom)) {
+                mostrarPopup('Esse cupom já foi utilizado neste pedido!', 'info');
+                return;
+            }
+
+            if (nomeCupom == 'festa_em_mminas') {
+                let temPao = false;
+                let subtotalProdutos = 0;
+
+                for (let c = 0; c < carrinho.length; c++) {
+                    let preco = carrinho[c].card_preco.replace('R$ ', '').replace(',', '.');
+                    subtotalProdutos += parseFloat(preco);
+
+                    if (carrinho[c].card_titulo == 'Pão de Queijo Mineiro') {
+                        temPao = true;
                     }
                 }
 
-                if (cupons[i].cupon_nome == 'gratiscoffe') {
-                    if (total > 30) {
-                        total = total - 5;
-                        totala = document.getElementById('resumo-total');
-                        totala.textContent = "R$ " + total.toFixed(2);
-                        z=0
-                        entregaa=document.getElementById('resumo-entrega');
-                        entregaa.textContent= "R$ " + z.toFixed(2);
-                        cupomAplicado=true
-                    }
-                    else {
-                        mostrarPopup('o valor do pedido dever ser maior do que 30 Reais', 'info');
-                    }
+                if (temPao) {
+                    const desconto = subtotalProdutos / 10;
+
+                    total -= desconto;
+                    valorDescontoCupons += desconto;
+
+                    document.getElementById('resumo-desconto').textContent =
+                        "- R$ " + valorDescontoCupons.toFixed(2);
+
+                    document.getElementById('resumo-total').textContent =
+                        "R$ " + total.toFixed(2);
+
+                    cuponsUsados.push(nomeCupom);
+                }
+                else {
+                    mostrarPopup('Esse cupom exige a compra de Pão de Queijo Mineiro!', 'info');
                 }
             }
-        }
 
-        if (achouCupom == false) {
-            mostrarPopup('voce não digitou nenhum cupom ou o cupom digitado não exite', 'erro');
+            if (nomeCupom == 'gratiscoffe') {
+                let subtotalProdutos = 0;
+
+                for (let c = 0; c < carrinho.length; c++) {
+                    let preco = carrinho[c].card_preco.replace('R$ ', '').replace(',', '.');
+                    subtotalProdutos += parseFloat(preco);
+                }
+
+                if (subtotalProdutos + 5 > 30) {
+                    total -= 5;
+
+                    document.getElementById('resumo-total').textContent =
+                        "R$ " + total.toFixed(2);
+
+                    document.getElementById('resumo-entrega').textContent = "R$ 0.00";
+
+                    cuponsUsados.push(nomeCupom);
+                }
+                else {
+                    mostrarPopup('O valor do pedido deve ser maior do que 30 reais!', 'info');
+                }
+            }
+
+            return;
         }
     }
+
+    if (achouCupom == false) {
+        mostrarPopup('Você não digitou nenhum cupom ou o cupom digitado não existe!', 'erro');
+    }
 }
+
 function addi(){
     let carrinho = JSON.parse(localStorage.getItem('carrinho_v'))
     document.getElementById('lista-carrinho').innerHTML ='';
@@ -167,20 +220,48 @@ function remover(nome){
         }
     }
 }
-function finalizarPedido() {
+async function finalizarPedido() {
     let lista = document.getElementById('lista-carrinho');
-    
-    if (lista.innerHTML.trim() === '') {
-        mostrarPopup('faça um pedido primeiro', 'info');
-    } 
-    else {
-        mostrarPopup('pedido realizado com sucesso', 'sucesso');
-        lista.innerHTML = '';
-        localStorage.removeItem('carrinho_v')
-        location.reload()
+
+    if (localStorage.getItem('clienteId') == null) {
+        mostrarPopup('Faça o login ou crie uma conta para finalizar o pedido!', 'info');
+        return;
     }
 
-}
-if (localStorage.getItem('carrinho_v') != null) {
-    somar()
+    let carrinho = JSON.parse(localStorage.getItem('carrinho_v')) || [];
+
+    if (carrinho.length === 0) {
+        mostrarPopup('Faça um pedido primeiro!', 'info');
+        return;
+    }
+
+    try {
+        const resposta = await fetch('http://localhost:3000/pedidos', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                clienteId: localStorage.getItem('clienteId'),
+                itens: carrinho,
+                cupons: cuponsUsados
+            })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            mostrarPopup(dados.mensagem, 'erro');
+            return;
+        }
+
+       mostrarPopup('Pedido realizado com sucesso!', 'sucesso', () => {
+    localStorage.removeItem('carrinho_v');
+    location.reload();
+});
+
+    } catch (erro) {
+        console.error('Erro ao finalizar pedido:', erro);
+        mostrarPopup('Não foi possível finalizar o pedido!', 'erro');
+    }
 }

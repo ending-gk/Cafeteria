@@ -1,11 +1,14 @@
 .popup-fundo {
     position: fixed;
     inset: 0;
+    width: 100vw;
+    height: 100vh;
     background-color: rgba(0, 0, 0, 0.65);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 9999;
+    isolation: isolate;
 }
 
 .popup-caixa {
