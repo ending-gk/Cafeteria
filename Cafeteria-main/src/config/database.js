@@ -15,10 +15,10 @@ const db = new sqlite3.Database(
     }
 );
 
-// Ativar chaves estrangeiras
+
 db.run('PRAGMA foreign_keys = ON');
 
-// Criar tabela de pedidos
+
 db.run(`
     CREATE TABLE IF NOT EXISTS pedidos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -34,7 +34,7 @@ db.run(`
         return;
     }
 
-    // Verificar se a coluna valor_total existe
+    
     db.run(
         'ALTER TABLE pedidos ADD COLUMN valor_total REAL',
         (erro) => {
@@ -47,7 +47,7 @@ db.run(`
     );
 });
 
-// Criar tabela de cupons utilizados
+
 db.run(`
     CREATE TABLE IF NOT EXISTS cupons_utilizados (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
