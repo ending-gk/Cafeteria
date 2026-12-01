@@ -4,12 +4,12 @@ const codigo_admin = document.getElementById('codigo_admin');
 const confirmar_admin = document.getElementById('confirmar_admin');
 const fechar_modal_admin = document.getElementById('fechar_modal_admin');
 
-// Abrir modal
+
 botao_admin.addEventListener('click', () => {
     modal_admin.style.display = 'flex';
 });
 
-// Fechar modal
+
 fechar_modal_admin.addEventListener('click', () => {
     modal_admin.style.display = 'none';
     codigo_admin.value = '';
