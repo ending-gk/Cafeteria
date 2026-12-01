@@ -4,15 +4,309 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/view/CSS/menu.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <title>Gerenciamento de Pedidos</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <header>
-    <h1 class="titulo">Good Coffee</h1>
-</header>
+    <style>
+        :root {
+    --cor-header_footer: #4A2A1A;
+    --cor-menu-lateral: #56321F;
+    --cor-saibamais: #3A2115;
+    --cor-texto: #FFFFFF;
+    --cor-body: #3A2115;
+    --cor-card: #F0E5D0;
+    --cor-borda: #C6A78B;
+}
 
+* {
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+body {
+    background-color: var(--cor-body);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    min-height: 100vh;
+}
+
+
+header {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    background-color: var(--cor-header_footer);
+    align-items: center;
+    padding: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.titulo {
+    text-align: center;
+    grid-column: 6 / 8;
+    color: var(--cor-texto);
+    font-size: 30px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    margin: 0;
+}
+
+
+.container {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.container h2 {
+    color: var(--cor-texto);
+    font-weight: bold;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+
+.card {
+    background-color: var(--cor-card);
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card-title {
+    color: var(--cor-saibamais);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.text-muted {
+    color: #765D4B !important;
+}
+
+
+
+.input-group-text {
+    background-color: var(--cor-menu-lateral);
+    color: white;
+    border: 1px solid var(--cor-menu-lateral);
+    border-radius: 8px 0 0 8px;
+}
+
+.form-control,
+.form-select {
+    background-color: #FFFDF8;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    color: var(--cor-saibamais);
+    padding: 10px;
+}
+
+.input-group .form-control {
+    border-radius: 0 8px 8px 0;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cor-menu-lateral);
+    box-shadow: 0 0 0 0.15rem rgba(86, 50, 31, 0.15);
+    background-color: #FFFFFF;
+}
+
+
+.table-responsive {
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.table {
+    background-color: var(--cor-card);
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table thead th {
+    background-color: var(--cor-menu-lateral);
+    color: white;
+    padding: 15px;
+    font-size: 15px;
+    white-space: nowrap;
+    border: none;
+}
+
+.table tbody td {
+    color: var(--cor-saibamais);
+    padding: 14px;
+    vertical-align: middle;
+    border-color: #D8C5AC;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #E9DAC3;
+    color: var(--cor-saibamais);
+}
+
+.table-hover tbody tr:hover > * {
+    background-color: #DCC5A7;
+    color: var(--cor-saibamais);
+}
+
+
+.badge {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge.bg-success {
+    background-color: #D5E9D2 !important;
+    color: #28652C !important;
+}
+
+.badge.bg-warning {
+    background-color: #F5DDB0 !important;
+    color: #8A5A00 !important;
+}
+
+
+.btn-primary {
+    background-color: var(--cor-menu-lateral);
+    border: none;
+    color: white;
+    border-radius: 20px;
+}
+
+.btn-primary:hover {
+    background-color: var(--cor-saibamais);
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-danger {
+    background-color: #8B3028;
+    border: none;
+    color: white;
+    border-radius: 20px;
+}
+
+.btn-danger:hover {
+    background-color: #642019;
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-sm {
+    padding: 7px 12px;
+}
+
+
+.modal-content {
+    background-color: var(--cor-card);
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.modal-header {
+    background-color: var(--cor-menu-lateral);
+    color: white;
+    border-bottom: none;
+    padding: 18px 22px;
+}
+
+.modal-title {
+    font-weight: bold;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+.modal-body {
+    color: var(--cor-saibamais);
+    padding: 25px;
+}
+
+
+.modal-backdrop.show {
+    opacity: 0.65;
+}
+
+
+@media (max-width: 768px) {
+
+    header {
+        display: flex;
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .titulo {
+        font-size: 24px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .container h2 {
+        font-size: 23px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .card-title {
+        font-size: 19px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+    .table thead th {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .table tbody td {
+        padding: 10px;
+    }
+
+    .btn-sm {
+        padding: 6px 9px;
+    }
+
+    .badge {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .container h2 {
+        font-size: 20px;
+    }
+
+    .card-body {
+        padding: 12px;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 9px;
+    }
+}
+    </style>
     <div class="fundo_cinza" id="fc"></div>
 <div id="conteudo-menu"></div>
 
@@ -36,16 +330,6 @@
 
             <input type="text" class="form-control" id="pesquisa" placeholder="Pesquisar pedido ou cliente...">
         </div>
-    </div>
-</div>
-<div class="row mb-3">
-    <div class="col-md-4">
-        <select class="form-select">
-            <option value="">Todos os status</option>
-            <option value="pendente">Pendente</option>
-            <option value="preparo">Em preparo</option>
-            <option value="concluido">Concluído</option>
-        </select>
     </div>
 </div>
         <div class="table-responsive mt-3">
@@ -76,13 +360,11 @@
     <% } %>
 </td>
             <td>
-    <button class="btn btn-sm btn-primary">
-        <i class="bi bi-eye"></i>
-    </button>
+    
 
-    <button class="btn btn-sm btn-danger">
-        <i class="bi bi-trash"></i>
-    </button>
+    <button class="btn btn-sm btn-danger btn-deletar">
+    <i class="bi bi-trash"></i>
+</button>
 </td>
         </tr>
     <% }) %>
@@ -111,7 +393,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/models/menuadm.js"></script>
+<script src="../../../models/menuadm.js"></script>
 <script src="/models/historico_pedidos.js"></script>
 
 </body>
