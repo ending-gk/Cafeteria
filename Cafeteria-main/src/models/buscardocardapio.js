@@ -10,7 +10,7 @@ function criarCard(item) {
         <div class="col-12 col-md-6 col-lg-4">
             <div class="card h-100 card_item">
                 <img class="card-img-top card_imagem"
-                     src="${item.imagem}"
+                     src="/view/img/${item.imagem.split('/').pop()}"
                      alt="${item.nome}">
 
                 <div class="card-body">
