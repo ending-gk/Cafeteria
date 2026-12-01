@@ -8,37 +8,63 @@ pesquisa.addEventListener('input', () => {
         .then(resposta => resposta.json())
         .then(pedidos => {
             lista.innerHTML = '';
+
             pedidos.forEach(pedido => {
                 const tr = document.createElement('tr');
+
                 tr.innerHTML = `
-    <td>#${pedido.id}</td>
-    <td>${pedido.nome_cliente}</td>
-    <td>${pedido.data_pedido}</td>
-    <td>R$ ${pedido.valor}</td>
-    <td>
-    ${pedido.entregue
-        ? '<span class="badge bg-success">Entregue</span>'
-        : '<span class="badge bg-warning text-dark">Não entregue</span>'}
-</td>
-    <td>
-    <button class="btn btn-sm btn-primary btn-visualizar">
-    <i class="bi bi-eye"></i>
-</button>
+                    <td>#${pedido.id}</td>
+                    <td>${pedido.nome_cliente}</td>
+                    <td>${pedido.data_pedido}</td>
+                    <td>R$ ${pedido.valor}</td>
+                    <td>
+                        ${pedido.entregue
+                            ? '<span class="badge bg-success">Entregue</span>'
+                            : '<span class="badge bg-warning text-dark">Não entregue</span>'}
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-danger btn-deletar">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                `;
 
-    <button class="btn btn-sm btn-danger">
-        <i class="bi bi-trash"></i>
-    </button>
-</td>
-`;
-lista.appendChild(tr);
-
-});
+                lista.appendChild(tr);
+            });
         });
 });
-lista.addEventListener('click', (evento) => {
-    if (evento.target.closest('.btn-visualizar')) {
-        const modal = new bootstrap.Modal(document.getElementById('modalPedido'));
-modal.show();
-}
 
+lista.addEventListener('click', (evento) => {
+    const botao = evento.target.closest('.btn-deletar');
+
+    if (!botao) {
+        return;
+    }
+
+    const linha = botao.closest('tr');
+    const id = linha.querySelector('td').textContent.replace('#', '');
+
+    if (!confirm('Deseja realmente excluir este pedido?')) {
+        return;
+    }
+
+    fetch(`/pedidos/${id}`, {
+        method: 'DELETE'
+    })
+        .then(resposta => {
+            if (!resposta.ok) {
+                throw new Error('Erro ao excluir pedido.');
+            }
+
+            return resposta.json();
+        })
+        .then(dados => {
+            if (dados.mensagem) {
+                linha.remove();
+            }
+        })
+        .catch(erro => {
+            console.error(erro);
+            alert('Não foi possível excluir o pedido.');
+        });
 });
