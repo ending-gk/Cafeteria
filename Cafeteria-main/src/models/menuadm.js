@@ -15,20 +15,22 @@ fetch(caminho)
     .then(html => {
         document.body.insertAdjacentHTML('afterbegin', html);
         const emPages = window.location.pathname.includes('Pages');
-        //caminho para home//
+       
         if (emPages) {
             document.getElementById('home').querySelector('a').href = 'adm_pg_inicial.html';
         }
         else {
             document.getElementById('home').querySelector('a').href = 'view/Pages/adm/adm_pg_inicial.html';
         }
-        //Caminho para gerenciamento//
+        
         if (emPages) {
-            document.getElementById('cardapio').querySelector('a').href = 'gerenciamento.html';
-        }
-        else {
-            document.getElementById('cardapio').querySelector('a').href = 'view/Pages/adm/gerenciamento.html';
-        }
+    document.getElementById('historico').querySelector('a').href = 'gerenciamento.html';
+}
+else {
+    document.getElementById('historico').querySelector('a').href = 'view/Pages/adm/gerenciamento.html';
+}
+
+document.getElementById('cardapio').querySelector('a').href = '/historico_pedidos';
 
         const lista = document.getElementById('lista')
         const exp = document.getElementById("menu-id");
