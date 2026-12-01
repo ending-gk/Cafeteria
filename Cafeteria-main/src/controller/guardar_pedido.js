@@ -8,7 +8,7 @@ const guardarpedido = (req, res) => {
     const itens = dadospedido.itens;
     const cuponsUsados = dadospedido.cupons || [];
 
-    // Conferir os dados recebidos
+
     if (
         !Number.isInteger(clienteId) ||
         clienteId <= 0 ||
@@ -33,7 +33,7 @@ for (const item of itens) {
     }
 }
 
-    // Preços cadastrados no servidor
+
     const produtos = {
         'Expresso Tradicional': 7.50,
         'Cappuccino Italiano': 12.00,
@@ -46,7 +46,7 @@ for (const item of itens) {
     let subtotal = 0;
     let temPao = false;
 
-    // Calcular o valor dos produtos
+
     for (let i = 0; i < itens.length; i++) {
         const nome = itens[i].card_titulo;
 
@@ -63,7 +63,7 @@ for (const item of itens) {
         }
     }
 
-    // Verificar se os cupons são válidos
+   
     const cuponsPermitidos = [
         'festa_em_mminas',
         'gratiscoffe'
@@ -78,7 +78,6 @@ for (const item of itens) {
         });
     }
 
-    // Calcular os descontos
     let desconto = 0;
     let entrega = 5;
 
@@ -106,7 +105,7 @@ for (const item of itens) {
         (subtotal + entrega - desconto).toFixed(2)
     );
 
-    // Verificar se o cliente existe
+    
     db.get(
         'SELECT id FROM clientes WHERE id = ?',
         [clienteId],
@@ -125,7 +124,7 @@ for (const item of itens) {
                 });
             }
 
-            // Iniciar transação
+          
             db.run('BEGIN IMMEDIATE TRANSACTION', (erro) => {
                 if (erro) {
                     console.error(erro.message);
@@ -135,7 +134,7 @@ for (const item of itens) {
                     });
                 }
 
-                // Salvar pedido
+           
                 db.run(
                     'INSERT INTO pedidos (cliente_id, valor, valor_total) VALUES (?, ?, ?)',
                     [clienteId, valorTotal, valorTotal],
@@ -193,7 +192,7 @@ for (const item of itens) {
     );
 };
 
-                        // Registrar cupons utilizados
+                        
                         const registrarCupom = (indice) => {
                             if (indice >= cuponsUsados.length) {
                                 return db.run(
@@ -255,7 +254,7 @@ for (const item of itens) {
     );
 };
 
-// Desfazer tudo caso ocorra algum erro
+
 function cancelarPedido(res, erro, mensagem) {
     console.error(erro.message);
 
