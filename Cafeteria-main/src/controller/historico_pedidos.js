@@ -33,4 +33,41 @@ LIMIT CASE WHEN ? = '' THEN 5 ELSE -1 END
     res.json(pedidos);
 });
 };
-module.exports = { listarPedidos, pesquisarPedidos };
+
+const deletarPedido = (req, res) => {
+    const id = req.params.id;
+
+    db.run('BEGIN TRANSACTION', (erro) => {
+        if (erro) {
+            return res.status(500).json({ erro: 'Erro ao iniciar exclusão.' });
+        }
+
+        db.run('DELETE FROM itens_pedido WHERE pedido_id = ?', [id], (erro) => {
+            if (erro) {
+                return db.run('ROLLBACK', () => {
+                    res.status(500).json({ erro: 'Erro ao excluir itens do pedido.' });
+                });
+            }
+
+            db.run('DELETE FROM pedidos WHERE id = ?', [id], (erro) => {
+                if (erro) {
+                    return db.run('ROLLBACK', () => {
+                        res.status(500).json({ erro: 'Erro ao excluir pedido.' });
+                    });
+                }
+
+                db.run('COMMIT', (erro) => {
+                    if (erro) {
+                        return db.run('ROLLBACK', () => {
+                            res.status(500).json({ erro: 'Erro ao finalizar exclusão.' });
+                        });
+                    }
+
+                    res.json({ mensagem: 'Pedido excluído com sucesso.' });
+                });
+            });
+        });
+    });
+};
+
+module.exports = { listarPedidos, pesquisarPedidos,deletarPedido };
