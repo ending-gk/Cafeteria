@@ -1,0 +1,75 @@
+.modal_admin {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.conteudo_modal_admin {
+    background: #c08856;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+.conteudo_modal_admin h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: #333;
+}
+
+.conteudo_modal_admin p {
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.conteudo_modal_admin input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.conteudo_modal_admin input:focus {
+    border-color: #8b5e3c;
+    box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.15);
+}
+
+.conteudo_modal_admin button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#confirmar_admin {
+    background: #8b5e3c;
+    color: white;
+    margin-top: 15px;
+}
+
+#confirmar_admin:hover {
+    background: #70492e;
+}
+
+#fechar_modal_admin {
+    background: #eee;
+    color: #333;
+    margin-top: 10px;
+}
+
+#fechar_modal_admin:hover {
+    background: #ddd;
+}

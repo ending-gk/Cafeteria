@@ -1,8 +1,12 @@
 let caminho;
 
-if (window.location.pathname.includes('Pages')) {
+if (window.location.pathname.includes('historico_pedidos')) {
+    caminho = '/menu-lateral-adm.html';
+}
+else if (window.location.pathname.includes('Pages')) {
     caminho = '../../../menu-lateral-adm.html';
-} else {
+}
+else {
     caminho = 'menu-lateral.html';
 }
 

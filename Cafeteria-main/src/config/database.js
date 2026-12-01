@@ -66,4 +66,17 @@ db.run(`
     }
 });
 
+db.run(`
+    CREATE TABLE IF NOT EXISTS administradores (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        codigo_admin TEXT NOT NULL UNIQUE
+    )
+`, (erro) => {
+    if (erro) {
+        console.error('Erro ao criar tabela de administradores:', erro.message);
+    } else {
+        console.log('Tabela de administradores criada!');
+    }
+});
+
 module.exports = db;

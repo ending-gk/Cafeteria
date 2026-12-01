@@ -4,6 +4,9 @@ const email = document.getElementById('email');
 const telefone = document.getElementById('telefone');
 const senha = document.getElementById('senha');
 const confirmar_senha = document.getElementById('confirmar_senha');
+
+
+
 form.addEventListener('submit', validacao);
 async function validacao(event) {
     event.preventDefault();

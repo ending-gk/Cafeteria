@@ -1,3 +1,4 @@
+console.log("Compras.JS carregou");
 const comida = [
     {
         card_titulo: "Expresso Tradicional",
@@ -49,6 +50,7 @@ const cupons = [
         cupon_nome: 'gratiscoffe'
     }
 ]
+localStorage.setItem('carrinho_v', JSON.stringify([]));
 ul = localStorage.getItem('clienteId');
 let cuponsUsados = [];
 let valorDescontoCupons = 0;
@@ -257,7 +259,6 @@ async function finalizarPedido() {
 
        mostrarPopup('Pedido realizado com sucesso!', 'sucesso', () => {
     localStorage.removeItem('carrinho_v');
-    location.reload();
 });
 
     } catch (erro) {

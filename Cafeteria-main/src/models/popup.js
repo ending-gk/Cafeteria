@@ -1,5 +1,11 @@
 
 function mostrarPopup(mensagem, tipo = "info", aoFechar = null) {
+
+    console.log("Popup inserido no DOM");
+
+setTimeout(() => {
+    console.log("Popup existe após 3 segundos:", document.querySelector(".popup-fundo"));
+}, 3000);
     
     console.log("Pop-up chamado:", mensagem);
 

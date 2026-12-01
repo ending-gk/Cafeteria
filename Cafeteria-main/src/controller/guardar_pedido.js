@@ -21,6 +21,18 @@ const guardarpedido = (req, res) => {
         });
     }
 
+        const itensAgrupados = {};
+
+for (const item of itens) {
+    const nome = item.card_titulo;
+
+    if (itensAgrupados[nome]) {
+        itensAgrupados[nome]++;
+    } else {
+        itensAgrupados[nome] = 1;
+    }
+}
+
     // Preços cadastrados no servidor
     const produtos = {
         'Expresso Tradicional': 7.50,
@@ -138,6 +150,49 @@ const guardarpedido = (req, res) => {
 
                         const pedidoId = this.lastID;
 
+                        const registrarItens = (indice) => {
+    const nomes = Object.keys(itensAgrupados);
+
+    if (indice >= nomes.length) {
+        return registrarCupom(0);
+    }
+
+    const nome = nomes[indice];
+    const qtd = itensAgrupados[nome];
+
+    db.get(
+        'SELECT id, preco FROM produtos WHERE nome = ?',
+        [nome],
+        (erro, produto) => {
+            if (erro || !produto) {
+                return cancelarPedido(
+                    res,
+                    erro || new Error('Produto não encontrado.'),
+                    'Erro ao buscar produto.'
+                );
+            }
+
+            db.run(
+                `INSERT INTO itens_pedido
+                (pedido_id, produto_id, qtd, preco_u)
+                VALUES (?, ?, ?, ?)`,
+                [pedidoId, produto.id, qtd, produto.preco],
+                (erro) => {
+                    if (erro) {
+                        return cancelarPedido(
+                            res,
+                            erro,
+                            'Erro ao registrar itens do pedido.'
+                        );
+                    }
+
+                    registrarItens(indice + 1);
+                }
+            );
+        }
+    );
+};
+
                         // Registrar cupons utilizados
                         const registrarCupom = (indice) => {
                             if (indice >= cuponsUsados.length) {
@@ -192,7 +247,7 @@ const guardarpedido = (req, res) => {
                             );
                         };
 
-                        registrarCupom(0);
+                        registrarItens(0);
                     }
                 );
             });

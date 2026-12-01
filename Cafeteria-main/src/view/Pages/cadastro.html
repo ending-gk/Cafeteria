@@ -9,6 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="icon" href="../img/cadastro.ico">
+    <link rel="stylesheet" href="../CSS/modal_admin.css">
 </head>
 <body style="background-color: var(--cor-body);">
 <div class="fundo_cinza" id="fc"></div>
@@ -50,6 +51,20 @@
 
     </form>
 
+    <div id="modal_admin" class="modal_admin" style="display: none;">
+    <div class="conteudo_modal_admin">
+        <h2>Acesso Administrador</h2>
+
+        <p>Digite seu código de administrador</p>
+
+        <input type="text" id="codigo_admin" placeholder="Código de administrador">
+
+        <button type="button" id="confirmar_admin">Entrar</button>
+        <button type="button" id="fechar_modal_admin">Cancelar</button>
+
+    </div>
+</div>
+
 </div>
 
 <footer>
@@ -59,5 +74,6 @@
 <script src="../../models/popup.js"></script>
 <script src="../../models/menu.js"></script>
 <script src="../../models/cadastro.JS"></script>
+<script src="../../models/adm_cadastro.js"></script>
 </body>
 </html>
