@@ -1,9 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const { listarPedidos, pesquisarPedidos } = require('../controller/historico_pedidos');
+
+const { listarPedidos, pesquisarPedidos, deletarPedido } = require('../controller/historico_pedidos');
+
 router.get('/historico_pedidos', listarPedidos);
 router.get('/pesquisar_pedidos', pesquisarPedidos);
-
-module.exports = { listarPedidos, pesquisarPedidos };
+router.delete('/pedidos/:id', deletarPedido);
 
 module.exports = router;
+
